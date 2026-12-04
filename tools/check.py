@@ -2,7 +2,8 @@
 """Offline checks for the generated site. Exit 1 with a list of problems.
 
 - the CNAME file names the custom domain
-- every app in src/apps/ has a generated page and the combined page links to it
+- the stylesheet and icons exist, and every page links them
+- every app in src/apps/ has a generated page and the root page links to it
 - every page has the basics (doctype, lang, title, viewport, one h1) and balanced tags
 - every internal link and mailto address resolves
 """
@@ -66,7 +67,10 @@ def main():
         if not SLUG.match(path.stem):
             problems.append(f"src/apps/{path.name}: file name must be lowercase letters, digits and hyphens")
         data = json.loads(path.read_text(encoding="utf-8"))
-        for key in ("name", "description", "storage_extra", "backup_extra"):
+        required = ["name", "tagline"] if data.get("custom") else             ["name", "tagline", "description", "reads", "storage_extra", "backup_extra"]
+        if data.get("custom") and not (ROOT / "src" / "custom" / f"{path.stem}.html").exists():
+            problems.append(f"src/apps/{path.name}: custom app has no src/custom/{path.stem}.html")
+        for key in required:
             if key not in data:
                 problems.append(f"src/apps/{path.name}: missing '{key}'")
         slugs.append(path.stem)
@@ -77,6 +81,10 @@ def main():
     for rel, path in pages.items():
         if not path.exists():
             problems.append(f"{rel}: not generated (run python tools/build.py)")
+
+    for asset in ("style.css", "favicon.ico", "icon-192.png", "icon-512.png", "apple-touch-icon.png"):
+        if not (ROOT / asset).exists():
+            problems.append(f"{asset} is missing")
 
     combined_links = set()
     for rel, path in pages.items():
@@ -98,6 +106,9 @@ def main():
         problems += [f"{rel}: {e}" for e in page.errors]
         if page.stack:
             problems.append(f"{rel}: unclosed tags {page.stack}")
+        for needed in ('href="/style.css"', 'href="/favicon.ico"', 'href="/apple-touch-icon.png"'):
+            if needed not in text:
+                problems.append(f"{rel}: missing {needed}")
         if "[[" in text:
             problems.append(f"{rel}: unfilled placeholder")
         for href in page.links:
@@ -114,7 +125,7 @@ def main():
                 problems.append(f"{rel}: link {href} must be absolute-path, mailto or https")
     for slug in slugs:
         if f"/{slug}/" not in combined_links:
-            problems.append(f"index.html does not link to /{slug}/")
+            problems.append(f"index.html (the root page) does not link to /{slug}/")
 
     if problems:
         print("\n".join(problems))

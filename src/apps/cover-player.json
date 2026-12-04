@@ -1,6 +1,12 @@
 {
   "name": "Cover Player",
+  "tagline": "YouTube Music player widget for the Galaxy Z Flip cover screen",
   "description": "shows and controls what YouTube Music is playing, with a now-playing page and a queue page",
-  "storage_extra": ["which page of the widget (now playing or queue) you last chose"],
-  "backup_extra": ["the page choice"]
+  "reads": "The app reads the playback information that YouTube Music publishes on your phone: the track title, artist, album, cover art, the play queue, the playback position, and whether the track is liked. This is used only to draw the widget and to send your taps (play, pause, skip, jump to a track, like) back to YouTube Music.",
+  "storage_extra": [
+    "which page of the widget (now playing or queue) you last chose"
+  ],
+  "backup_extra": [
+    "the page choice"
+  ]
 }

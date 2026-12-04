@@ -1,6 +1,8 @@
 {
   "name": "Cover Queue",
+  "tagline": "YouTube Music queue widget for the Galaxy Z Flip cover screen",
   "description": "shows the YouTube Music play queue and lets you jump to a track",
+  "reads": "The app reads the playback information that YouTube Music publishes on your phone: the track title, artist, album, cover art and the play queue. This is used only to draw the widget and to send your taps (such as jumping to a track) back to YouTube Music.",
   "storage_extra": [],
   "backup_extra": []
 }

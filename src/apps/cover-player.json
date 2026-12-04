@@ -1,0 +1,6 @@
+{
+  "name": "Cover Player",
+  "description": "shows and controls what YouTube Music is playing, with a now-playing page and a queue page",
+  "storage_extra": ["which page of the widget (now playing or queue) you last chose"],
+  "backup_extra": ["the page choice"]
+}

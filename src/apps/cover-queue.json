@@ -1,0 +1,6 @@
+{
+  "name": "Cover Queue",
+  "description": "shows the YouTube Music play queue and lets you jump to a track",
+  "storage_extra": [],
+  "backup_extra": []
+}

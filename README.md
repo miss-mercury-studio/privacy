@@ -9,6 +9,7 @@ Privacy policy pages for the Miss Mercury Studio apps, served by GitHub Pages at
 | `/cover-player/` | Cover Player policy. **This is the URL in the Cover Player Play listing.** |
 | `/cover-queue/` | Cover Queue policy. **This is the URL in the Cover Queue Play listing.** |
 | `/hgcommlink/` | hgCOMMLINK policy (hand-written, see "Custom policies") |
+| `/hgpacer/` | hgPacer policy (hand-written, see "Custom policies") |
 
 The root is an index, not a policy, so do not use it as a Play Console URL.
 
